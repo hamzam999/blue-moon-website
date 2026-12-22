@@ -26,20 +26,16 @@ npm run lint && npm run typecheck
 
 - `NEXT_PUBLIC_SITE_URL` (canonical URLs, sitemap, JSON-LD). Optional, create `.env.local` if needed.
 
-## Deploy to shared WordPress / cPanel hosting (static, no Node needed)
-The site is a static export, so any PHP/Apache host can serve it.
-1. `npm install && npm run release` (or `bash scripts/release.sh https://your-domain.com` to set the domain). This builds the site and writes `release/bluemoon-site-<timestamp>.zip` (includes `.htaccess`), `release/unzip-on-server.sh` and `release/UPLOAD.txt`.
-2. In cPanel open File Manager (or use FTP) and go to the folder the domain serves, usually `public_html`.
-3. **Back up first.** If WordPress currently lives there, download or rename its files, or the new site will overwrite them. To keep WordPress, upload to a subdomain folder (for example `public_html/new`) and point the subdomain there instead. The site assumes it sits at the root of its domain, so do not put it in a subfolder URL like `/site/`.
-4. Upload `bluemoon-site.zip`, extract it into that folder, and make sure `.htaccess` (hidden file) is present. Delete the zip.
-5. Open the domain and test `/rooms/`, `/contact/` and a missing URL (should show the custom 404).
-6. Set `NEXT_PUBLIC_SITE_URL` before building if the domain is not `https://staybluemoon.com`, so canonical URLs and the sitemap match.
-**Replacing an existing WordPress site (LiteSpeed host):** the zip's `.htaccess` replaces WordPress's (the LiteSpeed Cache and `index.php` rewrite blocks). Deactivate the LiteSpeed Cache plugin first (or delete WordPress), otherwise the plugin may rewrite `.htaccess` again. Keep a copy of the old `.htaccess` and `wp-content/` until you are sure. The new `.htaccess` also 301-redirects the old `/restaurant`, `/attraction`, `/book-now` and `/privacy-policy` URLs.
-
-Updating later: rebuild, upload the new `out/` contents and overwrite. `.htaccess` needs Apache (cPanel default); on Nginx or LiteSpeed-without-htaccess, ask the host to serve `404.html` for missing pages.
+## Deploy to a Node.js host (Hostinger Node.js Web App, VPS, etc.)
+The site is a normal Next.js server build. There is no static export and no database.
+1. `npm run release` checks the build and writes `release/bluemoon-source-<timestamp>.zip` (source only, no `node_modules`, no `.next`).
+2. Hostinger hPanel: Websites, Add website, **Node.js Web App**, upload the zip (or import the GitHub repo). Framework: Next.js. Settings: install `npm install`, build `npm run build`, start `npm start`, Node 20 or 22. The host provides `PORT`, which `next start` uses.
+3. Point the domain at that web app. If the old WordPress site is still attached to the domain, remove or replace it so the old cached page stops being served.
+4. Optional env var `NEXT_PUBLIC_SITE_URL` (set it **before** the build) if the domain is not `https://staybluemoon.com`.
+Old `/restaurant`, `/attraction`, `/book-now`, `/privacy-policy` URLs 301-redirect to the new pages (`next.config.ts`).
 
 ## Deploy to Vercel
-Import the repo and deploy (static export, no server code or database: enquiries go out through WhatsApp only).
+Import the repo and deploy (no database: enquiries go out through WhatsApp only).
 
 ## Booking flow
 `Check availability` (and the contact form) validate with zod and open WhatsApp (`wa.me/919971177938`) with a prefilled message the guest sends. There is no email notification and no API route. Everything sits behind `bookingAdapter` in `src/lib/bookingAdapter.ts`, so a real booking engine replaces one object. No card details are collected. Dates use native date inputs.
