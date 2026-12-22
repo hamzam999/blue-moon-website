@@ -8,3 +8,6 @@ next-env.d.ts
 images/_raw
 images/_culled
 screenshots
+bluemoon-site.zip
+/out
+/release

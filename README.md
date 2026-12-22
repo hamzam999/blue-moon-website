@@ -26,8 +26,18 @@ npm run lint && npm run typecheck
 
 - `NEXT_PUBLIC_SITE_URL` (canonical URLs, sitemap, JSON-LD). Optional, create `.env.local` if needed.
 
+## Deploy to shared WordPress / cPanel hosting (static, no Node needed)
+The site is a static export, so any PHP/Apache host can serve it.
+1. `npm install && npm run release` (or `bash scripts/release.sh https://your-domain.com` to set the domain). This builds the site and writes `release/bluemoon-site-<timestamp>.zip` (includes `.htaccess`), `release/unzip-on-server.sh` and `release/UPLOAD.txt`.
+2. In cPanel open File Manager (or use FTP) and go to the folder the domain serves, usually `public_html`.
+3. **Back up first.** If WordPress currently lives there, download or rename its files, or the new site will overwrite them. To keep WordPress, upload to a subdomain folder (for example `public_html/new`) and point the subdomain there instead. The site assumes it sits at the root of its domain, so do not put it in a subfolder URL like `/site/`.
+4. Upload `bluemoon-site.zip`, extract it into that folder, and make sure `.htaccess` (hidden file) is present. Delete the zip.
+5. Open the domain and test `/rooms/`, `/contact/` and a missing URL (should show the custom 404).
+6. Set `NEXT_PUBLIC_SITE_URL` before building if the domain is not `https://staybluemoon.com`, so canonical URLs and the sitemap match.
+Updating later: rebuild, upload the new `out/` contents and overwrite. `.htaccess` needs Apache (cPanel default); on Nginx or LiteSpeed-without-htaccess, ask the host to serve `404.html` for missing pages.
+
 ## Deploy to Vercel
-Import the repo and deploy. There is no server code or database: enquiries go out through WhatsApp only.
+Import the repo and deploy (static export, no server code or database: enquiries go out through WhatsApp only).
 
 ## Booking flow
 `Check availability` (and the contact form) validate with zod and open WhatsApp (`wa.me/919971177938`) with a prefilled message the guest sends. There is no email notification and no API route. Everything sits behind `bookingAdapter` in `src/lib/bookingAdapter.ts`, so a real booking engine replaces one object. No card details are collected. Dates use native date inputs.

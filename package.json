@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "images": "node scripts/build-images.mjs",
-    "icons": "node scripts/build-icons.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "release": "bash scripts/release.sh"
   },
   "keywords": [],
   "devDependencies": {
