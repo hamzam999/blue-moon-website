@@ -1,11 +1,29 @@
-# Apache (cPanel / shared hosting). Upload together with the site files.
+# Apache / LiteSpeed (cPanel shared hosting). Replaces the old WordPress + LiteSpeed Cache .htaccess.
+# This is a static site: no WordPress rewrite rules, so /wp-admin and /wp-login.php no longer exist.
+# LiteSpeed: do not serve or store pages from the server page cache (static files are fast anyway).
+# This also stops the old WordPress home page cached by LiteSpeed Cache from being served.
+<IfModule LiteSpeed>
+CacheLookup off
+CacheDisable public /
+RewriteEngine On
+RewriteRule .* - [E=Cache-Control:no-cache]
+</IfModule>
+
 Options -Indexes
 DirectoryIndex index.html
 
-# Force HTTPS
 RewriteEngine On
+
+# Force HTTPS (also safe behind a proxy/CDN that sets X-Forwarded-Proto, so no redirect loop)
 RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Old WordPress URLs -> new pages (keeps old Google links working)
+RewriteRule ^restaurant/?$ /dining/ [R=301,L]
+RewriteRule ^attraction/?$ /location/ [R=301,L]
+RewriteRule ^book-now/?$ /contact/ [R=301,L]
+RewriteRule ^privacy-policy/?$ /privacy/ [R=301,L]
 
 # Custom 404 page
 ErrorDocument 404 /404.html
@@ -22,6 +40,7 @@ ErrorDocument 404 /404.html
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
   ExpiresByType text/html "access plus 10 minutes"
 </IfModule>
 

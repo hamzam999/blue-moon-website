@@ -34,6 +34,8 @@ The site is a static export, so any PHP/Apache host can serve it.
 4. Upload `bluemoon-site.zip`, extract it into that folder, and make sure `.htaccess` (hidden file) is present. Delete the zip.
 5. Open the domain and test `/rooms/`, `/contact/` and a missing URL (should show the custom 404).
 6. Set `NEXT_PUBLIC_SITE_URL` before building if the domain is not `https://staybluemoon.com`, so canonical URLs and the sitemap match.
+**Replacing an existing WordPress site (LiteSpeed host):** the zip's `.htaccess` replaces WordPress's (the LiteSpeed Cache and `index.php` rewrite blocks). Deactivate the LiteSpeed Cache plugin first (or delete WordPress), otherwise the plugin may rewrite `.htaccess` again. Keep a copy of the old `.htaccess` and `wp-content/` until you are sure. The new `.htaccess` also 301-redirects the old `/restaurant`, `/attraction`, `/book-now` and `/privacy-policy` URLs.
+
 Updating later: rebuild, upload the new `out/` contents and overwrite. `.htaccess` needs Apache (cPanel default); on Nginx or LiteSpeed-without-htaccess, ask the host to serve `404.html` for missing pages.
 
 ## Deploy to Vercel
