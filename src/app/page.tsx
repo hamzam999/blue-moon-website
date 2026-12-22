@@ -16,11 +16,13 @@ import { Faq } from '@/components/Faq';
 import { FinalCta } from '@/components/FinalCta';
 import { SectionHead } from '@/components/SectionHead';
 import { Reveal } from '@/components/Reveal';
+import { VideoPopup } from '@/components/VideoPopup';
 
 export const metadata = pageMeta({
-  title: 'Hotel in Sector 45 Gurugram, near HUDA City Centre Metro | Blue Moon Residency',
-  description: 'Blue Moon Residency in Sector 45, Gurugram: clean A/C rooms from Rs 1,800, free Wi-Fi, 24-hour front desk and a restaurant. Good for business stays and hospital visits near Medanta and Cyber City.',
+  title: 'Blue Moon Residency | Hotel in Sector 45, Gurugram',
+  description: 'Clean A/C rooms from Rs 1,800 a night in Sector 45, Gurugram, near HUDA City Centre Metro. Free Wi-Fi, 24-hour desk and restaurant. Rated 4.5 on Google.',
   path: '/',
+  home: true,
 });
 
 export default function Home() {
@@ -28,6 +30,7 @@ export default function Home() {
     <>
       <JsonLd data={hotelSchema()} />
       <JsonLd data={faqSchema()} />
+      <VideoPopup />
       <Hero />
       <FactsStrip />
       <RoomsSection />

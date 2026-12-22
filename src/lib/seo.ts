@@ -7,14 +7,16 @@ import { schemaAmenities } from '@/data/services';
 export const siteUrl = hotel.url.replace(/\/$/, '');
 export const ogImage = '/og.png';
 
-export function pageMeta({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+/** `home: true` uses the title as-is; otherwise the layout template appends " | Blue Moon Residency". */
+export function pageMeta({ title, description, path, home = false }: { title: string; description: string; path: string; home?: boolean }): Metadata {
   const url = `${siteUrl}${path}`;
+  const full = home ? title : `${title} | ${hotel.shortName}`;
   return {
-    title,
+    title: home ? { absolute: title } : title,
     description,
     alternates: { canonical: path || '/' },
-    openGraph: { type: 'website', url, title, description, siteName: hotel.name, locale: 'en_IN', images: [{ url: ogImage, width: 1200, height: 630, alt: `${hotel.name}, Sector 45 Gurugram` }] },
-    twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
+    openGraph: { type: 'website', url, title: full, description, siteName: hotel.name, locale: 'en_IN', images: [{ url: ogImage, width: 1200, height: 630, alt: `${hotel.name}, Sector 45 Gurugram` }] },
+    twitter: { card: 'summary_large_image', title: full, description, images: [ogImage] },
   };
 }
 

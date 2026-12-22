@@ -7,8 +7,8 @@ import { MenuBlock } from '@/components/DiningBlock';
 import { FinalCta } from '@/components/FinalCta';
 
 export const metadata = pageMeta({
-  title: 'Restaurant and dining at Blue Moon Residency, Sector 45 Gurugram',
-  description: 'Freshly cooked, home-style meals made with fresh, local ingredients, plus 24-hour room service at Blue Moon Residency Hotel & Restaurant in Sector 45, Gurugram.',
+  title: 'Restaurant and room service',
+  description: 'Freshly cooked, home-style meals from fresh, local ingredients, plus 24-hour room service, at our hotel restaurant in Sector 45, Gurugram.',
   path: '/dining',
 });
 

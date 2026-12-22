@@ -18,7 +18,7 @@ const chip = await sharp(logo).resize({ height: 150 }).toBuffer();
 const chipMeta = await sharp(chip).metadata();
 const chipBg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${chipMeta.width + 48}" height="${chipMeta.height + 32}"><rect width="100%" height="100%" rx="24" fill="#fff"/></svg>`);
 const overlay = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#0e1838" stop-opacity="0"/><stop offset="1" stop-color="#0e1838" stop-opacity="0.92"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.3" stop-color="#0a2f38" stop-opacity="0"/><stop offset="1" stop-color="#0a2f38" stop-opacity="0.92"/></linearGradient></defs>
 <rect width="${W}" height="${H}" fill="url(#g)"/>
 <text x="64" y="500" font-family="Georgia, serif" font-size="70" fill="#fff">Hotel &amp; Restaurant, Sector 45</text>
 <text x="64" y="560" font-family="Arial, sans-serif" font-size="32" fill="#ffffffdd">Gurugram  |  Rooms from Rs 1,800  |  4.5 on Google</text>

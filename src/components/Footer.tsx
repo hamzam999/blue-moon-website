@@ -9,7 +9,7 @@ export function Footer() {
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr] md:py-16">
         <div>
           <div className="flex items-center gap-3 text-white">
-            <span className="rounded-2xl bg-white px-3 py-1.5"><Logo className="h-12 w-auto" /></span>
+            <span className="shrink-0 rounded-2xl bg-white px-3 py-1.5"><Logo className="h-12 w-auto" /></span>
             <p className="font-display text-xl">{hotel.name}</p>
           </div>
           <address className="mt-5 flex max-w-sm gap-3 not-italic">

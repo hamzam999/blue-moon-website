@@ -7,7 +7,7 @@ export function Faq() {
     <section id="faq" aria-label="Frequently asked questions" className="section">
       <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div>
-          <SectionHead eyebrow="Good to know" title="Questions guests ask" lead="Can't find yours? Message us on WhatsApp, the desk answers 24 hours." />
+          <SectionHead eyebrow="Good to know" title="Questions guests ask" lead="Can’t find yours? Message us on WhatsApp, the desk answers 24 hours." />
         </div>
         <div className="divide-y divide-line rounded-[var(--radius-card)] border border-line bg-white">
           {faq.map((f) => (

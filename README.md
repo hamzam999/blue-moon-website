@@ -69,3 +69,11 @@ Gaps: no parking photo (amenity-3 is the balcony instead). Which photos show Exe
 
 ## Logo
 `public/bm-logo.png` is the original; `public/bm-logo-trim.png` is the cropped copy used in the header and footer. `npm run icons` regenerates the favicon, Apple icon, PWA icons and OG image from it.
+
+## Video popup
+`src/components/VideoPopup.tsx` (home only) opens once per browser session, 20 s after load or after scrolling past 50%, whichever is first. It never autoplays and waits if another sheet is open. The file is `public/video/christmas.mp4` (720p, 3.2 MB, compressed from `video/christmas-video.mp4`) with a poster frame. Remove `<VideoPopup />` from `src/app/page.tsx` after the season.
+
+## Open items from the interface review
+- **Video captions:** confirm whether `christmas.mp4` has speech. If yes, add a WebVTT file and set `CAPTIONS` in `VideoPopup.tsx` (WCAG 1.2.2).
+- **Video content:** the footage shows a "Namaste Thakali Kitchen" sign. Confirm it is the real restaurant name, or replace the clip.
+- **Nearby copy:** Fortis and Golf Course Road have only minimal notes; add real descriptions and travel times.

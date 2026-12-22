@@ -7,11 +7,13 @@ type Props = {
   onClose: () => void;
   label: string;
   size?: 'md' | 'lg';
+  /** glass: transparent, blurred panel (used by the video popup) */
+  variant?: 'solid' | 'glass';
   children: React.ReactNode;
 };
 
 /** Native <dialog>: focus trap, Esc, inert background for free. Bottom sheet on mobile, modal on desktop. */
-export function Sheet({ open, onClose, label, size = 'md', children }: Props) {
+export function Sheet({ open, onClose, label, size = 'md', variant = 'solid', children }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function Sheet({ open, onClose, label, size = 'md', children }: Props) {
   return (
     <dialog
       ref={ref}
-      className={`sheet ${size === 'lg' ? 'sheet-lg' : 'sheet-md'}`}
+      className={`sheet ${size === 'lg' ? 'sheet-lg' : 'sheet-md'} ${variant === 'glass' ? 'sheet-glass' : ''}`}
       aria-label={label}
       onClose={() => {
         document.body.classList.remove('scroll-lock');
@@ -42,9 +44,9 @@ export function Sheet({ open, onClose, label, size = 'md', children }: Props) {
     >
       {open && (
         <>
-          <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
+          <div className={`flex items-center justify-between gap-4 border-b px-5 py-3 ${variant === 'glass' ? 'border-white/15' : 'border-line'}`}>
             <h2 className="font-display text-xl">{label}</h2>
-            <button type="button" onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-full hover:bg-paper-2">
+            <button type="button" onClick={onClose} aria-label="Close" className={`grid h-11 w-11 place-items-center rounded-full ${variant === 'glass' ? 'hover:bg-white/15' : 'hover:bg-paper-2'}`}>
               <X className="h-5 w-5" />
             </button>
           </div>

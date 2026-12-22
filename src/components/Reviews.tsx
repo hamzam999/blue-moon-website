@@ -12,7 +12,7 @@ function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
   return (
     <figure className="card flex h-full w-[84%] shrink-0 snap-center flex-col p-5 md:w-auto">
       <div className="flex gap-0.5" role="img" aria-label={`${r.stars} out of 5 stars`}>
-        {[0, 1, 2, 3, 4].map((i) => <Star key={i} className={`h-4 w-4 ${i < r.stars ? 'fill-amber-500 text-amber-500' : 'text-line'}`} aria-hidden="true" />)}
+        {[0, 1, 2, 3, 4].map((i) => <Star key={i} className={`h-4 w-4 ${i < r.stars ? 'fill-star text-star' : 'text-edge'}`} aria-hidden="true" />)}
       </div>
       <blockquote className={`mt-3 flex-1 ${!full && long ? 'line-clamp-4' : ''}`}>&ldquo;{r.quote}&rdquo;</blockquote>
       {long && (
@@ -20,7 +20,7 @@ function ReviewCard({ r }: { r: (typeof reviews)[number] }) {
           {full ? 'Show less' : 'Read full review'}
         </button>
       )}
-      <figcaption className="mt-3 border-t border-line pt-3 text-sm"><span className="font-semibold">{r.name}</span> <span className="text-muted">· {r.trip} · via Google</span></figcaption>
+      <figcaption className="mt-3 border-t border-line pt-3 text-sm"><span className="font-semibold">{r.name}</span> <span className="text-muted">· {r.stars} / 5 · {r.trip} · via Google</span></figcaption>
     </figure>
   );
 }

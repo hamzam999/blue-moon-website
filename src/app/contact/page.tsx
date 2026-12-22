@@ -6,8 +6,8 @@ import { ContactForm } from '@/components/ContactForm';
 import { BookButton } from '@/components/BookButton';
 
 export const metadata = pageMeta({
-  title: 'Contact Blue Moon Residency, Sector 45 Gurugram',
-  description: 'Call, WhatsApp or email Blue Moon Residency in Sector 45, Gurugram. Front desk open 24 hours.',
+  title: 'Contact and WhatsApp',
+  description: 'Call +91 99711 77938 or WhatsApp Blue Moon Residency in Sector 45, Gurugram for availability and rates. Front desk open 24 hours.',
   path: '/contact',
 });
 

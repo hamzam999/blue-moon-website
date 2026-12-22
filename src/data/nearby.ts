@@ -14,12 +14,12 @@ export const nearby: Record<NearbyTab, NearbyPlace[]> = {
   hospitals: [
     { name: 'Medanta, The Medicity', note: 'Leading multi-specialty hospital.' },
     { name: 'Artemis Hospital', note: 'Modern specialised healthcare.' },
-    { name: 'Fortis Memorial Research Institute', note: 'Major hospital on the Gurugram side.' },
+    { name: 'Fortis Memorial Research Institute', note: 'Hospital.' },
   ],
   business: [
     { name: 'DLF Cyber City', note: 'Business hub with offices, restaurants and shopping.' },
     { name: 'HUDA City Centre Metro Station', note: 'Connects Gurugram to Delhi and the NCR.' },
-    { name: 'Golf Course Road', note: 'Corporate and shopping corridor.' },
+    { name: 'Golf Course Road', note: 'Road in the area, ask the desk for directions.' },
   ],
   sightseeing: [
     { name: 'Museo Camera Centre for the Photographic Arts', note: 'Museum of photography.', minutes: 13 },

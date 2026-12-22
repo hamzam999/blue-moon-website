@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, MessageCircle, Phone } from 'lucide-react';
 import { bookingSchema, nightsBetween, prettyDate, toISODate, type BookingEnquiry } from '@/lib/enquiry';
 import { bookingAdapter, type SubmitResult } from '@/lib/bookingAdapter';
@@ -22,8 +22,13 @@ export function BookingForm({ initialRoom, onDone }: { initialRoom: RoomChoice; 
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const doneRef = useRef<HTMLHeadingElement>(null);
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState<{ r: SubmitResult; data: BookingEnquiry } | null>(null);
+
+  useEffect(() => {
+    if (result) doneRef.current?.focus();
+  }, [result]);
 
   const onCheckIn = (v: string) => {
     setCheckIn(v);
@@ -39,6 +44,9 @@ export function BookingForm({ initialRoom, onDone }: { initialRoom: RoomChoice; 
       if (checkIn < today) errs.checkIn = 'Check-in cannot be in the past';
       if (!parsed.success) for (const i of parsed.error.issues) errs[String(i.path[0])] ??= i.message;
       setErrors(errs);
+      const ids: Record<string, string> = { checkIn: 'b-in', checkOut: 'b-out', name: 'b-name', phone: 'b-phone', guests: 'b-guests', room: 'b-room' };
+      const first = Object.keys(errs).find((k) => ids[k]);
+      if (first) document.getElementById(ids[first])?.focus();
       return;
     }
     setErrors({});
@@ -54,7 +62,7 @@ export function BookingForm({ initialRoom, onDone }: { initialRoom: RoomChoice; 
     return (
       <div className="px-5 py-8 text-center" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-moon" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl">Request ready, {data.name.split(' ')[0]}</h3>
+        <h3 ref={doneRef} tabIndex={-1} className="mt-4 text-2xl outline-none">Request ready, {data.name.split(' ')[0]}</h3>
         <p className="mx-auto mt-2 max-w-sm text-muted">
           {data.room} room, {prettyDate(data.checkIn)} to {prettyDate(data.checkOut)} ({n} night{n > 1 ? 's' : ''}), {data.guests} guest{data.guests > 1 ? 's' : ''}.
         </p>

@@ -5,8 +5,8 @@ import { GalleryGrid } from '@/components/GalleryGrid';
 import { FinalCta } from '@/components/FinalCta';
 
 export const metadata = pageMeta({
-  title: 'Photo gallery: rooms, lobby and garden at Blue Moon Residency',
-  description: 'Photos of Blue Moon Residency in Sector 45, Gurugram: Executive and Deluxe rooms, lobby, washroom, garden and dining.',
+  title: 'Photo gallery',
+  description: 'See photos of our Executive and Deluxe rooms, lobby, washroom, garden and dining space at Blue Moon Residency in Sector 45, Gurugram.',
   path: '/gallery',
 });
 

@@ -117,7 +117,7 @@ export function RoomsSection() {
                   </p>
                   <p className="text-sm text-muted">{priceNote}</p>
                   <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-                    <button type="button" className="btn btn-ghost flex-1" onClick={() => setOpenRoom(room)} aria-haspopup="dialog">View details</button>
+                    <button type="button" className="btn btn-ghost flex-1" onClick={() => setOpenRoom(room)} aria-haspopup="dialog" aria-label={`View details, ${room.name}`}>View details</button>
                     <BookButton room={room.id === 'executive' ? 'Executive' : 'Deluxe'} className="btn btn-primary flex-1">Check availability</BookButton>
                   </div>
                 </div>

@@ -11,15 +11,15 @@ import { MobileBar } from '@/components/MobileBar';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Hotel in Sector 45 Gurugram | Blue Moon Residency', template: '%s | Blue Moon Residency' },
-  description: 'Clean, comfortable rooms from Rs 1,800 a night in Sector 45, Gurugram, near HUDA City Centre Metro. Free Wi-Fi, 24-hour front desk and an on-site restaurant.',
+  title: { default: 'Blue Moon Residency | Hotel in Sector 45, Gurugram', template: '%s | Blue Moon Residency' },
+  description: 'Clean A/C rooms from Rs 1,800 a night in Sector 45, Gurugram, near HUDA City Centre Metro. Free Wi-Fi, 24-hour desk and restaurant. Rated 4.5 on Google.',
   applicationName: hotel.shortName,
   openGraph: { type: 'website', siteName: hotel.name, locale: 'en_IN', images: [{ url: ogImage, width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', images: [ogImage] },
   formatDetection: { telephone: false },
 };
 
-export const viewport: Viewport = { themeColor: '#1f3a8a', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#0b7589', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

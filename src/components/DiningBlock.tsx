@@ -12,7 +12,7 @@ export function MenuBlock() {
     return (
       <div className="card p-6 text-center md:p-8">
         <h3 className="text-2xl">Menu coming soon</h3>
-        <p className="mx-auto mt-2 max-w-md text-muted">We are putting our menu online. For today&apos;s dishes and timings, call the restaurant desk.</p>
+        <p className="mx-auto mt-2 max-w-md text-muted">We are putting our menu online. For today’s dishes and timings, call the restaurant desk.</p>
         <a href={telHref} className="btn btn-primary mt-5"><Phone className="h-5 w-5" aria-hidden="true" /> Call {hotel.phoneDisplay}</a>
       </div>
     );

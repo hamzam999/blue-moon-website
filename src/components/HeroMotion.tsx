@@ -1,6 +1,6 @@
 'use client';
 import { useRef } from 'react';
-import { m, useScroll, useTransform } from 'motion/react';
+import { m, useReducedMotion, useScroll, useTransform } from 'motion/react';
 
 /** Slow scale + light parallax on scroll. MotionConfig reducedMotion="user" disables transforms. */
 export function HeroMotion({ children }: { children: React.ReactNode }) {
@@ -8,8 +8,9 @@ export function HeroMotion({ children }: { children: React.ReactNode }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const reduce = useReducedMotion();
   return (
-    <m.div ref={ref} className="absolute inset-0 -z-10" style={{ scale, y }}>
+    <m.div ref={ref} className="absolute inset-0 -z-10" style={reduce ? undefined : { scale, y }}>
       {children}
     </m.div>
   );

@@ -5,8 +5,8 @@ import { LocationBlock } from '@/components/LocationBlock';
 import { FinalCta } from '@/components/FinalCta';
 
 export const metadata = pageMeta({
-  title: 'Location and nearby: Sector 45 Gurugram, near HUDA City Centre Metro',
-  description: 'How to reach Blue Moon Residency in Sector 45, Gurugram, near HUDA City Centre Metro. Nearby hospitals, business hubs and family attractions with indicative taxi times.',
+  title: 'Location near HUDA City Centre Metro',
+  description: 'Find us in Sector 45, Gurugram, near HUDA City Centre Metro. Nearby hospitals, business hubs and family attractions with approximate taxi times.',
   path: '/location',
 });
 

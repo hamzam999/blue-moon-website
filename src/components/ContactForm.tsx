@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { contactSchema } from '@/lib/enquiry';
 import { bookingAdapter } from '@/lib/bookingAdapter';
@@ -9,6 +9,10 @@ export function ContactForm() {
   const [v, setV] = useState({ name: '', phone: '', note: '' });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [state, setState] = useState<'idle' | 'done'>('idle');
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (state === 'done') doneRef.current?.focus();
+  }, [state]);
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setV((s) => ({ ...s, [k]: e.target.value }));
 
   function submit(e: React.FormEvent) {
@@ -18,6 +22,9 @@ export function ContactForm() {
       const errs: Record<string, string> = {};
       for (const i of parsed.error.issues) errs[String(i.path[0])] ??= i.message;
       setErrors(errs);
+      const ids: Record<string, string> = { name: 'c-name', phone: 'c-phone', note: 'c-note' };
+      const first = Object.keys(errs).find((k) => ids[k]);
+      if (first) document.getElementById(ids[first])?.focus();
       return;
     }
     setErrors({});
@@ -29,7 +36,7 @@ export function ContactForm() {
     return (
       <div className="card p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto h-12 w-12 text-moon" aria-hidden="true" />
-        <h2 className="mt-4 text-2xl">WhatsApp opened</h2>
+        <h2 ref={doneRef} tabIndex={-1} className="mt-4 text-2xl outline-none">WhatsApp opened</h2>
         <p className="mt-2 text-muted">Press send in WhatsApp to deliver your message. If it did not open, message us on WhatsApp or call {hotel.phoneDisplay}.</p>
       </div>
     );

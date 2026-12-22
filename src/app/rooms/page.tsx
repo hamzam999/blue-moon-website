@@ -8,8 +8,8 @@ import { FinalCta } from '@/components/FinalCta';
 import { Reveal } from '@/components/Reveal';
 
 export const metadata = pageMeta({
-  title: 'Rooms and rates: Executive and Deluxe rooms in Sector 45 Gurugram',
-  description: 'Executive rooms from Rs 2,200 and Deluxe rooms from Rs 1,800 a night. A/C, free Wi-Fi, attached bathroom, daily housekeeping and 24-hour front desk.',
+  title: 'Rooms from Rs 1,800 a night',
+  description: 'Executive rooms from Rs 2,200 and Deluxe rooms from Rs 1,800 a night in Sector 45, Gurugram. A/C, free Wi-Fi, private bathroom and a 24-hour front desk.',
   path: '/rooms',
 });
 

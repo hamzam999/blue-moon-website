@@ -16,7 +16,7 @@ export function RoomGallery({ slots, sizes }: { slots: string[]; sizes: string }
     <div>
       <div
         ref={rail}
-        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-[var(--radius-card)]"
+        className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto rounded-xl"
         onScroll={(e) => {
           const el = e.currentTarget;
           setI(Math.round(el.scrollLeft / el.clientWidth));
