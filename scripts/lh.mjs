@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+import { spawn } from 'node:child_process';
+import lighthouse from 'lighthouse';
+const url = process.argv[2] ?? '/';
+const srv = spawn('npx', ['next', 'start', '-p', '3115'], { stdio: 'ignore' });
+await new Promise((r) => setTimeout(r, 4000));
+const b = await chromium.launch({ args: ['--remote-debugging-port=9333'] });
+const r = await lighthouse('http://localhost:3115' + url, { port: 9333, output: 'json', logLevel: 'error', onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'], formFactor: 'mobile', screenEmulation: { mobile: true, width: 390, height: 844, deviceScaleFactor: 2, disabled: false } });
+const l = r.lhr;
+for (const [k, v] of Object.entries(l.categories)) console.log(k, Math.round(v.score * 100));
+for (const id of ['largest-contentful-paint', 'cumulative-layout-shift', 'total-blocking-time', 'first-contentful-paint']) console.log(id, l.audits[id].displayValue);
+for (const [k, a] of Object.entries(l.audits)) if (a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative' && a.scoreDisplayMode !== 'notApplicable') console.log('ISSUE', k, a.score, a.displayValue ?? '', (a.details?.items ?? []).slice(0, 3).map((i) => i.node?.snippet ?? i.url ?? '').join(' | ').slice(0, 300));
+await b.close(); srv.kill();
