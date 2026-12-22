@@ -4,13 +4,14 @@
   "description": "",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "images": "node scripts/build-images.mjs",
     "icons": "node scripts/build-icons.mjs",
-    "release": "bash scripts/release.sh"
+    "release": "bash scripts/release.sh",
+    "build:turbo": "next build"
   },
   "keywords": [],
   "devDependencies": {
